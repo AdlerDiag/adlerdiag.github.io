@@ -13,6 +13,77 @@
     el.textContent = PRICE;
   });
 
+  /* ---------- Lightbox ---------- */
+  const lb = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lbImg");
+  const lbCap = document.getElementById("lbCap");
+  const lbClose = document.getElementById("lbClose");
+
+  function openLightbox(src, cap) {
+    if (!lb || !lbImg) return;
+    lbImg.src = src;
+    lbImg.alt = cap || "";
+    if (lbCap) lbCap.textContent = cap || "";
+    lb.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    if (!lb) return;
+    lb.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  if (lbClose) lbClose.addEventListener("click", closeLightbox);
+  if (lb) {
+    lb.addEventListener("click", (e) => {
+      if (e.target === lb) closeLightbox();
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeLightbox();
+  });
+
+  /* ---------- Hero product gallery ---------- */
+  const heroImg = document.getElementById("heroMainImg");
+  const heroCap = document.getElementById("heroCaption");
+  const heroWrap = document.getElementById("heroMainWrap");
+
+  document.querySelectorAll("#productThumbs .p-thumb").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#productThumbs .p-thumb").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      if (heroImg) heroImg.src = btn.dataset.src;
+      if (heroCap) heroCap.textContent = btn.dataset.cap || "";
+    });
+  });
+
+  function bindZoom(el, getSrc, getCap) {
+    if (!el) return;
+    const open = () => openLightbox(getSrc(), getCap());
+    el.addEventListener("click", open);
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        open();
+      }
+    });
+  }
+
+  bindZoom(
+    heroWrap,
+    () => (heroImg ? heroImg.src : ""),
+    () => (heroCap ? heroCap.textContent : "")
+  );
+
+  document.querySelectorAll("[data-zoom]").forEach((el) => {
+    bindZoom(
+      el,
+      () => el.dataset.zoom,
+      () => el.dataset.zcap || ""
+    );
+  });
+
   /* ---------- Mobile drawer ---------- */
   const burger = document.getElementById("btnBurger");
   const drawer = document.getElementById("mobileDrawer");
