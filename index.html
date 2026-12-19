@@ -8,13 +8,13 @@
   <meta name="theme-color" content="#0F1115" />
   <meta property="og:title" content="AdlerDiag — Diagnóstico y Codificación OBD para Grupo VAG" />
   <meta property="og:description" content="Conector OBD-II autónomo por Wi-Fi para VW, Audi, SEAT y Skoda. Escaneo, averías, mediciones, codificación y adaptaciones desde el navegador. 149 € pago único." />
-  <meta property="og:image" content="https://adlerdiag.github.io/images/adlerdiag-logo.jpg" />
+  <meta property="og:image" content="https://adlerdiag.github.io/images/producto/adlerdiag_hero_dark.jpg" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://adlerdiag.github.io/" />
   <meta property="og:locale" content="es_ES" />
   <meta property="og:site_name" content="AdlerDiag" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://adlerdiag.github.io/images/adlerdiag-logo.jpg" />
+  <meta name="twitter:image" content="https://adlerdiag.github.io/images/producto/adlerdiag_hero_dark.jpg" />
   <link rel="canonical" href="https://adlerdiag.github.io/" />
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
@@ -78,10 +78,22 @@
           </div>
         </div>
         <div class="product-stage">
-          <div class="hero-logo-stage" aria-hidden="false">
-            <img src="images/adlerdiag-logo.jpg" alt="Logotipo AdlerDiag: águila geométrica con trazas CAN-bus" width="420" height="420" />
+          <div class="product-main-wrap" id="heroMainWrap" role="button" tabindex="0" aria-label="Ampliar foto del producto">
+            <img id="heroMainImg" src="images/producto/adlerdiag_hero_dark.jpg" alt="AdlerDiag OBD-II — vista 3/4 sobre fondo oscuro" width="1280" height="720" />
+            <span class="zoom-hint">Ampliar</span>
+            <span id="heroCaption" class="product-caption">AdlerDiag · Conector OBD-II autónomo por Wi-Fi</span>
           </div>
-          <p class="product-caption" style="text-align:center;margin-top:10px;">AdlerDiag · Conector OBD-II autónomo por Wi-Fi para grupo VAG</p>
+          <div class="product-thumbs" id="productThumbs">
+            <button class="p-thumb active" type="button" data-src="images/producto/adlerdiag_hero_dark.jpg" data-cap="AdlerDiag · Conector OBD-II autónomo por Wi-Fi">
+              <img src="images/producto/adlerdiag_hero_dark.jpg" alt="AdlerDiag vista hero oscura" width="168" height="94" />
+            </button>
+            <button class="p-thumb" type="button" data-src="images/producto/adlerdiag_detail_dark.jpg" data-cap="Detalle OBD-II · Carcasa mate y conector integrado">
+              <img src="images/producto/adlerdiag_detail_dark.jpg" alt="AdlerDiag detalle frontal oscuro" width="168" height="94" />
+            </button>
+            <button class="p-thumb" type="button" data-src="images/producto/adlerdiag_studio_light.jpg" data-cap="AdlerDiag · Foto de estudio (fondo claro)">
+              <img src="images/producto/adlerdiag_studio_light.jpg" alt="AdlerDiag estudio fondo claro" width="168" height="94" />
+            </button>
+          </div>
         </div>
       </section>
 
@@ -245,27 +257,33 @@
         <div class="sec-kicker">05 · Electrónica automotriz propia</div>
         <h2>Diseñado para el entorno del coche, no para un ELM327 genérico</h2>
         <p class="sec-lead">Hardware propio, montado y listo para enchufar. 100&nbsp;% offline, con catálogo VAG en almacenamiento interno.</p>
-        <div class="hw-grid">
-          <article class="hw-card">
-            <h3>ESP32-S3</h3>
-            <p>Wi-Fi AP privado, CAN TWAI nativo, doble partición OTA. Puerto USB-C solo para mesa (nunca con el OBD conectado).</p>
-          </article>
-          <article class="hw-card">
-            <h3>CAN automotriz NXP</h3>
-            <p>Transceptor <code>TJA1051T/3</code> + ESD <code>PESD1CAN</code> (±23&nbsp;kV) para el bus CAN del vehículo.</p>
-          </article>
-          <article class="hw-card">
-            <h3>microSD interna</h3>
-            <p>Catálogo completo VAG a bordo: 2.395 centralitas y 131.032 averías, sin depender de la nube.</p>
-          </article>
-          <article class="hw-card">
-            <h3>Alimentación 4–60&nbsp;V</h3>
-            <p>Buck <code>LMR16006</code>, TVS <code>SMBJ24A</code>, protección anti-inversión y fusible rearmable PTC.</p>
-          </article>
-          <article class="hw-card">
-            <h3>Preparado para K-line</h3>
-            <p>Hardware con <code>L9637D</code>; soporte firmware de K-line próximamente.</p>
-          </article>
+        <div class="hw-showcase">
+          <div class="hw-photo-wrap" data-zoom="images/producto/adlerdiag_detail_dark.jpg" data-zcap="AdlerDiag · Detalle del conector OBD-II y carcasa mate" role="button" tabindex="0" aria-label="Ampliar foto de detalle del hardware">
+            <img src="images/producto/adlerdiag_detail_dark.jpg" alt="AdlerDiag en detalle: conector OBD-II y logo sobre fondo oscuro" width="1152" height="864" loading="lazy" />
+            <span class="zoom-hint">Ampliar</span>
+          </div>
+          <div class="hw-grid">
+            <article class="hw-card">
+              <h3>ESP32-S3</h3>
+              <p>Wi-Fi AP privado, CAN TWAI nativo, doble partición OTA. Puerto USB-C solo para mesa (nunca con el OBD conectado).</p>
+            </article>
+            <article class="hw-card">
+              <h3>CAN automotriz NXP</h3>
+              <p>Transceptor <code>TJA1051T/3</code> + ESD <code>PESD1CAN</code> (±23&nbsp;kV) para el bus CAN del vehículo.</p>
+            </article>
+            <article class="hw-card">
+              <h3>microSD interna</h3>
+              <p>Catálogo completo VAG a bordo: 2.395 centralitas y 131.032 averías, sin depender de la nube.</p>
+            </article>
+            <article class="hw-card">
+              <h3>Alimentación 4–60&nbsp;V</h3>
+              <p>Buck <code>LMR16006</code>, TVS <code>SMBJ24A</code>, protección anti-inversión y fusible rearmable PTC.</p>
+            </article>
+            <article class="hw-card">
+              <h3>Preparado para K-line</h3>
+              <p>Hardware con <code>L9637D</code>; soporte firmware de K-line próximamente.</p>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -353,6 +371,10 @@
             <p class="muted" style="margin-top:12px;font-size:13px;">Indica marca, modelo, año y, si puedes, el VIN de 17 caracteres. Te respondemos antes de cualquier pago.</p>
           </div>
           <div class="price-includes">
+            <div class="price-product-wrap" data-zoom="images/producto/adlerdiag_studio_light.jpg" data-zcap="AdlerDiag · Foto de estudio (fondo claro)" role="button" tabindex="0" aria-label="Ampliar foto de estudio de AdlerDiag">
+              <img src="images/producto/adlerdiag_studio_light.jpg" alt="AdlerDiag OBD-II en estudio con fondo claro" width="1152" height="864" loading="lazy" />
+              <span class="zoom-hint">Ampliar</span>
+            </div>
             <h3>Qué incluye</h3>
             <ul>
               <li>Conector OBD-II AdlerDiag montado y listo</li>
@@ -440,6 +462,14 @@
       </div>
     </div>
   </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Ampliar imagen">
+    <button class="lb-close" id="lbClose" type="button" aria-label="Cerrar">✕</button>
+    <div class="lb-box">
+      <img id="lbImg" alt="" />
+      <div id="lbCap" class="lb-cap"></div>
+    </div>
+  </div>
 
   <script src="js/catalog.js" defer></script>
   <script src="js/site.js" defer></script>

@@ -2006,8 +2006,38 @@ h1, h2, h3, h4, .brand-wordmark, .price-amount, .kpi strong {
 }
 .cap-card h3 { margin: 0 0 6px; font-size: 15px; }
 .cap-card p { margin: 0; color: var(--gray-light); font-size: 13.5px; }
+.hw-showcase {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.95fr) 1.2fr;
+  gap: 16px;
+  margin-top: 14px;
+  align-items: start;
+}
+.hw-photo-wrap,
+.price-product-wrap {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--input);
+  cursor: zoom-in;
+}
+.hw-photo-wrap img,
+.price-product-wrap img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.28s ease;
+}
+.hw-photo-wrap:hover img,
+.price-product-wrap:hover img {
+  transform: scale(1.02);
+}
+.price-product-wrap {
+  margin-bottom: 14px;
+}
 .hw-grid {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 14px;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px;
 }
 .hw-card {
   border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
@@ -2015,6 +2045,9 @@ h1, h2, h3, h4, .brand-wordmark, .price-amount, .kpi strong {
 }
 .hw-card h3 { margin: 0 0 6px; font-size: 14.5px; color: var(--primary-light); }
 .hw-card p { margin: 0; font-size: 13px; color: var(--gray-light); }
+@media (max-width: 900px) {
+  .hw-showcase { grid-template-columns: 1fr; }
+}
 .compare-wrap { overflow-x: auto; margin-top: 14px; }
 .compare-table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 13px; }
 .compare-table th, .compare-table td {
@@ -2036,23 +2069,6 @@ h1, h2, h3, h4, .brand-wordmark, .price-amount, .kpi strong {
 }
 .contact-item strong { display: block; margin-bottom: 4px; }
 .contact-item a { word-break: break-all; }
-.hero-logo-stage {
-  display: flex; align-items: center; justify-content: center;
-  min-height: 320px; border-radius: 18px;
-  background:
-    radial-gradient(ellipse 70% 60% at 50% 40%, rgba(37, 99, 235, 0.18), transparent 70%),
-    linear-gradient(160deg, #151820, #0F1115 70%);
-  border: 1px solid var(--border);
-  position: relative; overflow: hidden;
-}
-.hero-logo-stage img {
-  width: min(100%, 420px); height: auto; display: block;
-  animation: ad-float 5.5s ease-in-out infinite;
-}
-@keyframes ad-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
 @keyframes ad-fade-up {
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
@@ -2060,7 +2076,9 @@ h1, h2, h3, h4, .brand-wordmark, .price-amount, .kpi strong {
 .hero-card > div:first-child {
   animation: ad-fade-up 0.7s ease-out both;
 }
-.hero-logo-stage { animation: ad-fade-up 0.85s ease-out 0.12s both; }
+.product-stage {
+  animation: ad-fade-up 0.85s ease-out 0.12s both;
+}
 .reveal {
   opacity: 0; transform: translateY(16px);
   transition: opacity 0.55s ease, transform 0.55s ease;
