@@ -2,6 +2,20 @@
 (function () {
   "use strict";
 
+  // Persist manual language choice (header + mobile drawer) before navigating.
+  document.querySelectorAll(".lang-switcher a[hreflang], .mobile-lang a[hreflang]").forEach((a) => {
+    a.addEventListener("click", () => {
+      const lang = (a.getAttribute("hreflang") || a.getAttribute("lang") || "")
+        .slice(0, 2)
+        .toLowerCase();
+      if (/^(es|en|fr|de)$/.test(lang)) {
+        try {
+          localStorage.setItem("adler_lang", lang);
+        } catch (_) {}
+      }
+    });
+  });
+
   const PRICE = "149 €";
   const LANG = (document.documentElement.lang || "es").slice(0, 2).toLowerCase();
   const CAT = window.ADLER_CATALOG;

@@ -3,6 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      try {
+        var path = window.location.pathname;
+        if (path !== "/" && path !== "/index.html") return;
+        if (localStorage.getItem("adler_lang")) return;
+        if (/bot|crawl|spider|slurp|googlebot|bingbot|duckduckbot|yandex|facebookexternalhit|twitterbot|lighthouse/i.test(navigator.userAgent || "")) return;
+        var langs = navigator.languages && navigator.languages.length
+          ? navigator.languages
+          : [navigator.language];
+        for (var i = 0; i < langs.length; i++) {
+          var code = String(langs[i] || "").toLowerCase().slice(0, 2);
+          if (code === "en") {
+            window.location.replace("/en/" + window.location.search + window.location.hash);
+            return;
+          }
+          if (code === "fr") {
+            window.location.replace("/fr/" + window.location.search + window.location.hash);
+            return;
+          }
+          if (code === "de") {
+            window.location.replace("/de/" + window.location.search + window.location.hash);
+            return;
+          }
+          if (code === "es") return;
+        }
+      } catch (e) {}
+    })();
+  </script>
   <title>AdlerDiag — Diagnóstico y Codificación OBD para Grupo VAG</title>
   <meta name="description" content="Diagnostica, mantén y codifica tu VW, Audi, SEAT o Skoda desde el móvil. 149 € pago único, VINs ilimitados, sin suscripciones ni portátil." />
   <meta name="theme-color" content="#0F1115" />
