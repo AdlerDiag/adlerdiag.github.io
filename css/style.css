@@ -1955,7 +1955,7 @@ details:not([open]) > summary .drawer-toggle-pill::before { content: "+ "; }
   .card-sec { padding: 16px; }
   .price-card { padding: 20px 16px; }
   .price-figure-box { width: 100%; }
-  .price-cta-btn { width: 100%; }
+  .price-cta-wrap > .cta-button { width: 100%; }
   .top6-grid { grid-template-columns: 1fr; }
   .steps-compact { grid-template-columns: 1fr; }
   .spec-grid { grid-template-columns: 1fr; }
