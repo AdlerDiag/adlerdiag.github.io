@@ -2129,12 +2129,69 @@ h1, h2, h3, h4, .brand-wordmark, .price-amount, .kpi strong {
 .page-main--lean .sec-kicker { display: none; }
 
 .hero-value {
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.45;
-  color: var(--white);
+  color: var(--gray-light);
   max-width: 540px;
+  margin-bottom: 18px;
 }
 .hero-value strong { color: var(--ad-gold); font-weight: 700; }
+
+.hero-offer-pill {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  margin: 0 0 12px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--white);
+  background: rgba(7, 12, 21, 0.82);
+  border: 1px solid rgba(197, 255, 0, 0.48);
+  box-shadow: 0 0 18px rgba(197, 255, 0, 0.12);
+}
+.hero-offer-pill strong {
+  color: var(--ad-lime);
+  font-weight: 900;
+  font-size: 14.5px;
+  letter-spacing: -0.02em;
+}
+
+.price-figure-box--launch {
+  align-items: flex-start;
+  gap: 14px 20px;
+}
+.price-launch-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.price-launch-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.55px;
+  color: var(--ad-lime);
+  background: rgba(197, 255, 0, 0.14);
+  border: 1px solid rgba(197, 255, 0, 0.50);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.price-launch-note {
+  margin: 0;
+  max-width: 280px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--gray-light);
+  -webkit-text-fill-color: initial;
+}
 
 .cta-button.cta-button--ghost {
   background: transparent;
@@ -2233,6 +2290,13 @@ h1, h2, h3, h4, .brand-wordmark, .price-amount, .kpi strong {
 }
 @media (max-width: 640px) {
   .page-main--lean .card-sec { padding: 18px 16px 20px; }
-  .hero-value { font-size: 15px; }
+  .hero-value { font-size: 14.5px; }
+  .hero-offer-pill {
+    font-size: 12.5px;
+    padding: 8px 12px;
+    border-radius: 14px;
+  }
+  .price-figure-box--launch { width: 100%; }
+  .price-launch-note { max-width: none; }
 }
 
