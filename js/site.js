@@ -1,8 +1,9 @@
-/* AdlerDiag — Interactividad (VIN, catálogo, UI) */
+/* AdlerDiag — Interactividad (VIN, catálogo, UI) ES / EN / FR / DE */
 (function () {
   "use strict";
 
   const PRICE = "149 €";
+  const LANG = (document.documentElement.lang || "es").slice(0, 2).toLowerCase();
   const CAT = window.ADLER_CATALOG;
   if (!CAT) {
     console.error("ADLER_CATALOG no cargado");
@@ -12,6 +13,166 @@
   document.querySelectorAll("[data-ad-price]").forEach((el) => {
     el.textContent = PRICE;
   });
+
+  const STR = {
+    es: {
+      badgeCan: "Compatible CAN",
+      badgeTransition: "Transición / Dudoso · K-line próximamente",
+      badgeKline: "Solo K-line · Próximamente",
+      vinInvalid:
+        "<b>VIN no válido:</b> debe tener exactamente 17 caracteres alfanuméricos (sin letras I, O ni Q).",
+      vinNoBrand: (w) =>
+        `<b>No compatible (${w}):</b> el prefijo del fabricante no corresponde a vehículos del grupo VAG soportados (VW, Audi, SEAT, Skoda).`,
+      vinUnknown: (brand, chassis, year) =>
+        `<span class="badge b-part">NO RECONOCIDO EN MAPA VIN</span> ` +
+        `<b>${brand}</b> · código chasis <code>${chassis}</code>` +
+        (year ? ` · año estimado ${year}` : "") +
+        `<br><span class="muted">No aparece en nuestra tabla de códigos. Escríbenos con el VIN completo antes de comprar y lo confirmamos.</span>`,
+      chassisLine: (chassis, proto, platform) =>
+        `<span class="muted">Chasis <code>${chassis}</code> · Protocolo: <b>${proto}</b>` +
+        (platform ? ` · Plataforma: ${platform}` : "") +
+        `</span>`,
+      canOk:
+        `<br><span class="muted">Escaneo de centralitas, lectura/borrado de averías, mediciones en vivo, codificación larga/corta, adaptaciones y login (salvo bloqueos SFD).</span>`,
+      transitionNote:
+        `<br><span class="muted">Zona de transición: puede requerir K-line (soporte en desarrollo). No lo demos por compatible CAN sin confirmar contigo el modelo exacto.</span>`,
+      klineNote:
+        `<br><span class="muted">Arquitectura exclusivamente K-line (aprox. anterior a ~2004). Soporte K-line próximamente; por ahora marcado como no compatible.</span>`,
+      sfdNote:
+        `<div class="sfd-note"><b>Aviso SFD / SFD2:</b> en vehículos MQB Evo ~2020+ (p. ej. Golf 8, A3 8Y, Octavia NX) AdlerDiag permite <b>escaneo, lectura/borrado de DTCs y datos en vivo / operaciones menores</b>, pero <b>no</b> codificación ni adaptaciones bloqueadas por SFD/SFD2. AdlerDiag no bypasea SFD/SFD2.</div>`,
+      catalogCount: (shown, total, brands, can, transition, kline) =>
+        `Mostrando ${shown} de ${total} gamas · ` +
+        `VW ${brands.Volkswagen || 0} · Audi ${brands.Audi || 0} · ` +
+        `SEAT ${brands.SEAT || 0} · Skoda ${brands.Skoda || 0} · ` +
+        `${can || 0} CAN · ${transition || 0} transición · ${kline || 0} K-line`,
+      catalogEmpty: "Ningún modelo coincide con los filtros.",
+      captureBadge: "Captura real",
+      catalogBadge: "Catálogo",
+      sheetBadge: "Ficha completa",
+      sheetShort: "Ficha",
+      sfdBadge: "SFD aviso",
+      chassisMeta: (code, years, platform) =>
+        `Chasis <code>${code}</code> · ${years}` + (platform ? ` · ${platform}` : "")
+    },
+    en: {
+      badgeCan: "CAN compatible",
+      badgeTransition: "Transition / Uncertain · K-line coming soon",
+      badgeKline: "K-line only · Coming soon",
+      vinInvalid:
+        "<b>Invalid VIN:</b> must be exactly 17 alphanumeric characters (no letters I, O or Q).",
+      vinNoBrand: (w) =>
+        `<b>Not compatible (${w}):</b> manufacturer prefix does not match supported VAG-group vehicles (VW, Audi, SEAT, Skoda).`,
+      vinUnknown: (brand, chassis, year) =>
+        `<span class="badge b-part">NOT ON VIN MAP</span> ` +
+        `<b>${brand}</b> · chassis code <code>${chassis}</code>` +
+        (year ? ` · estimated year ${year}` : "") +
+        `<br><span class="muted">It is not in our code table. Send us the full VIN before you buy and we will confirm.</span>`,
+      chassisLine: (chassis, proto, platform) =>
+        `<span class="muted">Chassis <code>${chassis}</code> · Protocol: <b>${proto}</b>` +
+        (platform ? ` · Platform: ${platform}` : "") +
+        `</span>`,
+      canOk:
+        `<br><span class="muted">ECU scan, read/clear faults, live data, long/short coding, adaptations and login (except SFD locks).</span>`,
+      transitionNote:
+        `<br><span class="muted">Transition zone: may need K-line (support in progress). Do not treat as CAN-compatible until we confirm the exact model with you.</span>`,
+      klineNote:
+        `<br><span class="muted">K-line-only architecture (roughly pre-~2004). K-line support coming soon; currently marked as not compatible.</span>`,
+      sfdNote:
+        `<div class="sfd-note"><b>SFD / SFD2 notice:</b> on MQB Evo ~2020+ vehicles (e.g. Golf 8, A3 8Y, Octavia NX) AdlerDiag supports <b>scan, read/clear DTCs and live data / minor operations</b>, but <b>not</b> coding or adaptations locked by SFD/SFD2. AdlerDiag does not bypass SFD/SFD2.</div>`,
+      catalogCount: (shown, total, brands, can, transition, kline) =>
+        `Showing ${shown} of ${total} ranges · ` +
+        `VW ${brands.Volkswagen || 0} · Audi ${brands.Audi || 0} · ` +
+        `SEAT ${brands.SEAT || 0} · Skoda ${brands.Skoda || 0} · ` +
+        `${can || 0} CAN · ${transition || 0} transition · ${kline || 0} K-line`,
+      catalogEmpty: "No models match the filters.",
+      captureBadge: "Real capture",
+      catalogBadge: "Catalogue",
+      sheetBadge: "Full sheet",
+      sheetShort: "Sheet",
+      sfdBadge: "SFD notice",
+      chassisMeta: (code, years, platform) =>
+        `Chassis <code>${code}</code> · ${years}` + (platform ? ` · ${platform}` : "")
+    },
+    fr: {
+      badgeCan: "Compatible CAN",
+      badgeTransition: "Transition / Incertain · K-line bientôt",
+      badgeKline: "K-line uniquement · Bientôt",
+      vinInvalid:
+        "<b>VIN invalide :</b> il doit contenir exactement 17 caractères alphanumériques (sans les lettres I, O ni Q).",
+      vinNoBrand: (w) =>
+        `<b>Non compatible (${w}) :</b> ce préfixe constructeur ne correspond pas aux véhicules du groupe VAG pris en charge (VW, Audi, SEAT, Skoda).`,
+      vinUnknown: (brand, chassis, year) =>
+        `<span class="badge b-part">ABSENT DE LA CARTE VIN</span> ` +
+        `<b>${brand}</b> · code châssis <code>${chassis}</code>` +
+        (year ? ` · année estimée ${year}` : "") +
+        `<br><span class="muted">Il n’apparaît pas dans notre table de codes. Envoyez-nous le VIN complet avant d’acheter, nous confirmerons.</span>`,
+      chassisLine: (chassis, proto, platform) =>
+        `<span class="muted">Châssis <code>${chassis}</code> · Protocole : <b>${proto}</b>` +
+        (platform ? ` · Plateforme : ${platform}` : "") +
+        `</span>`,
+      canOk:
+        `<br><span class="muted">Scan des calculateurs, lecture/effacement des défauts, mesures en direct, codage long/court, adaptations et login (sauf verrous SFD).</span>`,
+      transitionNote:
+        `<br><span class="muted">Zone de transition : peut nécessiter le K-line (support en cours). Ne pas considérer comme compatible CAN sans confirmation du modèle exact.</span>`,
+      klineNote:
+        `<br><span class="muted">Architecture exclusivement K-line (environ avant ~2004). Support K-line bientôt ; pour l’instant marqué comme non compatible.</span>`,
+      sfdNote:
+        `<div class="sfd-note"><b>Avis SFD / SFD2 :</b> sur les véhicules MQB Evo ~2020+ (p. ex. Golf 8, A3 8Y, Octavia NX) AdlerDiag permet le <b>scan, la lecture/effacement des DTC et les données en direct / opérations mineures</b>, mais <b>pas</b> le codage ni les adaptations verrouillées par SFD/SFD2. AdlerDiag ne contourne pas SFD/SFD2.</div>`,
+      catalogCount: (shown, total, brands, can, transition, kline) =>
+        `Affichage de ${shown} sur ${total} gammes · ` +
+        `VW ${brands.Volkswagen || 0} · Audi ${brands.Audi || 0} · ` +
+        `SEAT ${brands.SEAT || 0} · Skoda ${brands.Skoda || 0} · ` +
+        `${can || 0} CAN · ${transition || 0} transition · ${kline || 0} K-line`,
+      catalogEmpty: "Aucun modèle ne correspond aux filtres.",
+      captureBadge: "Capture réelle",
+      catalogBadge: "Catalogue",
+      sheetBadge: "Fiche complète",
+      sheetShort: "Fiche",
+      sfdBadge: "Avis SFD",
+      chassisMeta: (code, years, platform) =>
+        `Châssis <code>${code}</code> · ${years}` + (platform ? ` · ${platform}` : "")
+    },
+    de: {
+      badgeCan: "CAN-kompatibel",
+      badgeTransition: "Übergang / Unsicher · K-Line demnächst",
+      badgeKline: "Nur K-Line · Demnächst",
+      vinInvalid:
+        "<b>Ungültige FIN (VIN):</b> muss genau 17 alphanumerische Zeichen haben (ohne I, O oder Q).",
+      vinNoBrand: (w) =>
+        `<b>Nicht kompatibel (${w}):</b> Herstellerpräfix gehört nicht zu unterstützten VAG-Fahrzeugen (VW, Audi, SEAT, Skoda).`,
+      vinUnknown: (brand, chassis, year) =>
+        `<span class="badge b-part">NICHT IN VIN-KARTE</span> ` +
+        `<b>${brand}</b> · Fahrgestellcode <code>${chassis}</code>` +
+        (year ? ` · geschätztes Jahr ${year}` : "") +
+        `<br><span class="muted">Nicht in unserer Codetabelle. Senden Sie uns die vollständige FIN vor dem Kauf — wir bestätigen.</span>`,
+      chassisLine: (chassis, proto, platform) =>
+        `<span class="muted">Fahrgestell <code>${chassis}</code> · Protokoll: <b>${proto}</b>` +
+        (platform ? ` · Plattform: ${platform}` : "") +
+        `</span>`,
+      canOk:
+        `<br><span class="muted">Steuergeräte-Scan, Fehler lesen/löschen, Live-Daten, Lang-/Kurzcodierung, Anpassungen und Login (außer SFD-Sperren).</span>`,
+      transitionNote:
+        `<br><span class="muted">Übergangsbereich: kann K-Line erfordern (Support in Arbeit). Nicht als CAN-kompatibel behandeln, bevor wir das genaue Modell bestätigen.</span>`,
+      klineNote:
+        `<br><span class="muted">Ausschließlich K-Line-Architektur (etwa vor ~2004). K-Line-Support demnächst; derzeit als nicht kompatibel markiert.</span>`,
+      sfdNote:
+        `<div class="sfd-note"><b>Hinweis SFD / SFD2:</b> Bei MQB-Evo-~2020+-Fahrzeugen (z. B. Golf 8, A3 8Y, Octavia NX) ermöglicht AdlerDiag <b>Scan, DTC lesen/löschen und Live-Daten / kleinere Operationen</b>, aber <b>keine</b> durch SFD/SFD2 gesperrte Codierung oder Anpassungen. AdlerDiag umgeht SFD/SFD2 nicht.</div>`,
+      catalogCount: (shown, total, brands, can, transition, kline) =>
+        `${shown} von ${total} Baureihen · ` +
+        `VW ${brands.Volkswagen || 0} · Audi ${brands.Audi || 0} · ` +
+        `SEAT ${brands.SEAT || 0} · Skoda ${brands.Skoda || 0} · ` +
+        `${can || 0} CAN · ${transition || 0} Übergang · ${kline || 0} K-Line`,
+      catalogEmpty: "Kein Modell entspricht den Filtern.",
+      captureBadge: "Echte Aufnahme",
+      catalogBadge: "Katalog",
+      sheetBadge: "Vollständige Karte",
+      sheetShort: "Karte",
+      sfdBadge: "SFD-Hinweis",
+      chassisMeta: (code, years, platform) =>
+        `Fahrgestell <code>${code}</code> · ${years}` + (platform ? ` · ${platform}` : "")
+    }
+  };
+  const T = STR[LANG] || STR.es;
 
   /* ---------- Lightbox ---------- */
   const lb = document.getElementById("lightbox");
@@ -142,9 +303,9 @@
   };
 
   function statusBadge(status) {
-    if (status === "can") return '<span class="badge b-full">Compatible CAN</span>';
-    if (status === "transition") return '<span class="badge b-part">Transición / Dudoso · K-line próximamente</span>';
-    return '<span class="badge b-no">Solo K-line · Próximamente</span>';
+    if (status === "can") return `<span class="badge b-full">${T.badgeCan}</span>`;
+    if (status === "transition") return `<span class="badge b-part">${T.badgeTransition}</span>`;
+    return `<span class="badge b-no">${T.badgeKline}</span>`;
   }
 
   function statusClass(status) {
@@ -204,17 +365,13 @@
     };
 
     if (!/^[A-HJ-NPR-Z0-9]{17}$/.test(vin)) {
-      return fail(
-        "<b>VIN no válido:</b> debe tener exactamente 17 caracteres alfanuméricos (sin letras I, O ni Q)."
-      );
+      return fail(T.vinInvalid);
     }
 
     const wmi = vin.slice(0, 3);
     const brand = WMI[wmi];
     if (!brand) {
-      return fail(
-        `<b>No compatible (${wmi}):</b> el prefijo del fabricante no corresponde a vehículos del grupo VAG soportados (VW, Audi, SEAT, Skoda).`
-      );
+      return fail(T.vinNoBrand(wmi));
     }
 
     const chassis = vin.slice(6, 8); // positions 7–8 (1-indexed)
@@ -224,11 +381,7 @@
 
     if (!entry) {
       box.className = "vin-result warn";
-      box.innerHTML =
-        `<span class="badge b-part">NO RECONOCIDO EN MAPA VIN</span> ` +
-        `<b>${brand}</b> · código chasis <code>${chassis}</code>` +
-        (year ? ` · año estimado ${year}` : "") +
-        `<br><span class="muted">No aparece en nuestra tabla de códigos. Escríbenos con el VIN completo antes de comprar y lo confirmamos.</span>`;
+      box.innerHTML = T.vinUnknown(brand, chassis, year);
       return;
     }
 
@@ -241,24 +394,19 @@
       statusBadge(entry.status) +
       ` <b>${brand} — ${entry.model}</b>` +
       (year ? ` <span class="muted">(~${year})</span>` : "") +
-      `<br><span class="muted">Chasis <code>${chassis}</code> · Protocolo: <b>${entry.proto}</b>` +
-      (entry.platform ? ` · Plataforma: ${entry.platform}` : "") +
-      `</span>`;
+      `<br>` +
+      T.chassisLine(chassis, entry.proto, entry.platform);
 
     if (entry.status === "can") {
-      html +=
-        `<br><span class="muted">Escaneo de centralitas, lectura/borrado de averías, mediciones en vivo, codificación larga/corta, adaptaciones y login (salvo bloqueos SFD).</span>`;
+      html += T.canOk;
     } else if (entry.status === "transition") {
-      html +=
-        `<br><span class="muted">Zona de transición: puede requerir K-line (soporte en desarrollo). No lo demos por compatible CAN sin confirmar contigo el modelo exacto.</span>`;
+      html += T.transitionNote;
     } else {
-      html +=
-        `<br><span class="muted">Arquitectura exclusivamente K-line (aprox. anterior a ~2004). Soporte K-line próximamente; por ahora marcado como no compatible.</span>`;
+      html += T.klineNote;
     }
 
     if (sfdWarn && entry.status === "can") {
-      html +=
-        `<div class="sfd-note"><b>Aviso SFD / SFD2:</b> en vehículos MQB Evo ~2020+ (p. ej. Golf 8, A3 8Y, Octavia NX) AdlerDiag permite <b>escaneo, lectura/borrado de DTCs y datos en vivo / operaciones menores</b>, pero <b>no</b> codificación ni adaptaciones bloqueadas por SFD/SFD2. AdlerDiag no bypasea SFD/SFD2.</div>`;
+      html += T.sfdNote;
     }
 
     box.className = "vin-result " + statusClass(entry.status);
@@ -291,13 +439,13 @@
     featRoot.innerHTML = featured
       .map((m) => {
         const tag = m.capture
-          ? '<span class="badge b-full">Captura real</span>'
-          : '<span class="badge b-part">Catálogo</span>';
+          ? `<span class="badge b-full">${T.captureBadge}</span>`
+          : `<span class="badge b-part">${T.catalogBadge}</span>`;
         return (
           `<article class="featured-card">` +
           `<h3>${m.brand} ${m.model}</h3>` +
           `<p class="meta">${m.platform || m.code} · ${m.years}<br>${m.proto}</p>` +
-          `<div class="tags">${tag}<span class="badge b-full">Ficha completa</span></div>` +
+          `<div class="tags">${tag}<span class="badge b-full">${T.sheetBadge}</span></div>` +
           `</article>`
         );
       })
@@ -340,32 +488,33 @@
 
     const brandStats = CAT.stats.brands;
     if (countEl) {
-      countEl.textContent =
-        `Mostrando ${list.length} de ${CAT.stats.total} gamas · ` +
-        `VW ${brandStats.Volkswagen || 0} · Audi ${brandStats.Audi || 0} · ` +
-        `SEAT ${brandStats.SEAT || 0} · Skoda ${brandStats.Skoda || 0} · ` +
-        `${CAT.stats.status.can || 0} CAN · ${CAT.stats.status.transition || 0} transición · ${CAT.stats.status.kline || 0} K-line`;
+      countEl.textContent = T.catalogCount(
+        list.length,
+        CAT.stats.total,
+        brandStats,
+        CAT.stats.status.can,
+        CAT.stats.status.transition,
+        CAT.stats.status.kline
+      );
     }
 
     if (!list.length) {
-      grid.innerHTML = '<p class="muted">Ningún modelo coincide con los filtros.</p>';
+      grid.innerHTML = `<p class="muted">${T.catalogEmpty}</p>`;
       return;
     }
 
     grid.innerHTML = list
       .map((m) => {
         const extra = m.sfd
-          ? ' <span class="badge b-part">SFD aviso</span>'
+          ? ` <span class="badge b-part">${T.sfdBadge}</span>`
           : "";
         const sheet = m.featured
-          ? ' <span class="badge b-full">Ficha</span>'
+          ? ` <span class="badge b-full">${T.sheetShort}</span>`
           : "";
         return (
           `<article class="model-card">` +
           `<h3>${m.brand} ${m.model}</h3>` +
-          `<p class="model-meta">Chasis <code>${m.code}</code> · ${m.years}` +
-          (m.platform ? ` · ${m.platform}` : "") +
-          `</p>` +
+          `<p class="model-meta">${T.chassisMeta(m.code, m.years, m.platform)}</p>` +
           `<div class="row">${statusBadge(m.status)}${sheet}${extra}` +
           `<span class="muted" style="font-size:12px">${m.proto}</span></div>` +
           `</article>`
